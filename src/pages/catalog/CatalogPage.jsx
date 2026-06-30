@@ -48,7 +48,7 @@ function useProducts(search, categoryId) {
         q = q.or(`nombre.ilike.%${search}%,codigo.ilike.%${search}%,marca.ilike.%${search}%`)
       }
 
-      const { data, error } = await q.limit(500)
+      const { data, error } = await q.limit(1000)
       if (error) throw error
       return data ?? []
     },
